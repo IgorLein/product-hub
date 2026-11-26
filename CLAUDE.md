@@ -28,7 +28,7 @@ npm run build   # tsc -> dist/
 npm start
 ```
 
-`npx tsc --noEmit` in either service is the only static check available. ts-node-dev runs with `--transpile-only`, so type errors don't show up in dev.
+`npx --no-install tsc --noEmit` in either service is the only static check available. ts-node-dev runs with `--transpile-only`, so type errors don't show up in dev.
 
 Required env vars (loaded with dotenv from each service's `.env`; startup fails if one is missing):
 - catalog: `DATABASE_URL`
