@@ -5,7 +5,7 @@
     "allow": [
       "Bash(git status *)",
       "Bash(git diff)",
-      "Bash(git diff --stat)",
+      "Bash(git diff *)",
       "Bash(git log --oneline *)",
       "Bash(npm run build)",
       "Bash(npx --no-install tsc --noEmit)"
@@ -20,11 +20,23 @@
       "Bash(git push *)"
     ],
     "deny": [
+      "Bash(npm run seed)",
       "Bash(npm run seed *)",
+      "Bash(npm --prefix * run seed*)",
+      "Bash(npx tsx src/seed/*)",
+      "Bash(git reset --hard)",
       "Bash(git reset --hard *)",
+      "Bash(git -C * reset --hard*)",
       "Bash(git clean *)",
+      "Bash(git push --force)",
       "Bash(git push --force *)",
+      "Bash(git push --force-with-lease)",
       "Bash(git push --force-with-lease *)",
+      "Bash(git push -f)",
+      "Bash(git push -f *)",
+      "Bash(git push * --force*)",
+      "Bash(git push * -f)",
+      "Bash(git push * -f *)",
       "Read(./**/.env)",
       "Read(./**/.env.*)",
       "Edit(./**/.env)",
