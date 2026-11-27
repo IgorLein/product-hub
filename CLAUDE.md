@@ -11,6 +11,12 @@ Monorepo with two independent Node/TypeScript microservices. There is no root `p
 
 No tests, linter, Docker or CI are set up yet.
 
+## Project Documentation
+
+- [Architecture reference](docs/architecture.md): service boundaries, data models, API contracts, data flows, decisions and known limitations.
+
+Read it before working on architectural changes, service boundaries, database ownership, or inter-service communication.
+
 ## Commands
 
 ```bash
