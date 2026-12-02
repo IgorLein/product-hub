@@ -2,6 +2,23 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Project Purpose
+
+ProductHub is an educational e-commerce pet project designed to explore
+modern software architecture, distributed systems, and AI-assisted development.
+
+The project prioritizes:
+
+- Practical exploration of architectural patterns and trade-offs.
+- Incremental development of a distributed system.
+- Reliability, scalability, and maintainability.
+- Hands-on experience with modern backend and infrastructure technologies.
+- Agentic engineering and AI-assisted development.
+
+Architectural complexity should be introduced incrementally and justified
+by either functional requirements or explicit learning objectives.
+Avoid overengineering.
+
 ## Repository layout
 
 Monorepo with two independent Node/TypeScript microservices. There is no root `package.json` or workspace, so run every npm command inside a service directory.
