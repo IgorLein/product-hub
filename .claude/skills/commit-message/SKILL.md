@@ -8,6 +8,7 @@ allowed-tools:
   - Bash(git status *)
   - Bash(git diff *)
   - Bash(git log *)
+  - Bash(bash .claude/skills/commit-message/scripts/git-context.sh)
 ---
 
 # Generate Commit Message
@@ -30,21 +31,7 @@ and stop.
 
 ## Current Git Context
 
-### Working tree status
-
-!`git status --short`
-
-### Staged changes summary
-
-!`git diff --cached --stat`
-
-### Unstaged changes summary
-
-!`git diff --stat`
-
-### Recent commits
-
-!`git log -5 --oneline`
+!`bash .claude/skills/commit-message/scripts/git-context.sh`
 
 ## Workflow
 
@@ -59,13 +46,10 @@ and stop.
 
 ## Rules
 
-- Use an appropriate commit type:
-  feat, fix, refactor, docs, test, chore, perf, build, ci.
-- Use a scope when appropriate.
-- Describe the purpose of the changes, not just modified files.
-- Keep the subject concise.
-- If there are unrelated changes, recommend separate commits.
-- If there are no changes, report that explicitly.
+- Follow the commit message conventions defined in
+  [references/conventions.md](references/conventions.md).
+- Read the conventions file before generating a commit message.
+- If there are no changes in the selected mode, report that explicitly.
 - Do not invent changes.
 - Do not stage files, create commits, or push changes.
 
