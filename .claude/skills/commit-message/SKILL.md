@@ -1,7 +1,9 @@
 ---
 name: commit-message
-description: Generate a Conventional Commit message based on current Git changes.
-disable-model-invocation: true
+description: Generate Conventional Commit messages based on current Git changes.
+  Use when the user asks to generate, suggest, prepare, or write
+  a commit message, or summarize Git changes for a commit.
+  Never create commits or stage files.
 allowed-tools:
   - Bash(git status *)
   - Bash(git diff *)
@@ -26,11 +28,29 @@ If nothing is staged, analyze unstaged and untracked changes.
 If an unsupported argument is provided, report the supported modes
 and stop.
 
+## Current Git Context
+
+### Working tree status
+
+!`git status --short`
+
+### Staged changes summary
+
+!`git diff --cached --stat`
+
+### Unstaged changes summary
+
+!`git diff --stat`
+
+### Recent commits
+
+!`git log -5 --oneline`
+
 ## Workflow
 
 1. Determine the requested mode.
-2. Run `git status --short`.
-3. Inspect the relevant changes using `git diff --cached`
+2. Analyze the provided Git context.
+3. Inspect the relevant detailed changes using `git diff --cached`
    and/or `git diff`, depending on the mode.
 4. When the selected mode includes untracked files, inspect
    their relevant contents, respecting project safety rules.
