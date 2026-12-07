@@ -135,3 +135,15 @@ Error body shapes differ: catalog returns `{ message }` and user-activity return
 - Review the resulting diff for unintended changes.
 - Report modified files, verification results, known limitations, and remaining risks.
 - Never claim that a check passed if it was not executed.
+
+## Agent Delegation
+
+- Delegate code review tasks to the `code-reviewer` subagent.
+- Use the `code-reviewer` subagent after implementing
+  non-trivial features or bug fixes.
+- Do not perform comprehensive code reviews in the main
+  agent context when the specialized reviewer is available.
+- Evaluate the subagent's findings before presenting them
+  to the user or implementing fixes.
+- Do not automatically implement fixes suggested by a
+  reviewer without user approval
